@@ -27,15 +27,15 @@ rc-update add devfs boot
 rc-update add procfs boot
 rc-update add sysfs boot
 
-# Then, copy the newly configured system to the rootfs image:
-for d in bin etc lib root sbin usr; do tar c "/$d" | tar x -C /my-rootfs; done
-for dir in dev proc run sys var; do mkdir /my-rootfs/${dir}; done
-
 # Set up root password
 echo "root:root" | chpasswd
 
 # Set up DNS
 echo "nameserver 8.8.8.8" >> /etc/resolv.conf
+
+# Then, copy the newly configured system to the rootfs image:
+for d in bin etc lib root sbin usr; do tar c "/$d" | tar x -C /my-rootfs; done
+for dir in dev proc run sys var; do mkdir /my-rootfs/${dir}; done
 
 # All done, exit docker shell
 exit
