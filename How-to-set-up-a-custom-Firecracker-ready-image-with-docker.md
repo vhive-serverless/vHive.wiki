@@ -70,3 +70,9 @@ ip route add default via 172.16.0.1 dev eth0
 # You can see an error when starting the networking service but that is normal
 rc-service networking start
 ```
+
+# Building an Ubuntu image
+
+Method that works: [base ubuntu](https://github.com/bkleiner/ubuntu-firecracker)
+
+Method to try to get a smaller image: start from weaveworks/ignite-ubuntu, see link [ignite](https://hub.docker.com/r/weaveworks/ignite-ubuntu/tags) (not sure if it will provide a smaller image though)
