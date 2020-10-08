@@ -17,9 +17,9 @@ List of tested nodes: xl170 on Utah, rs440 on Mass, m400 on OneLab. All of these
 
 ### Setup
 Assuming you are at the root of fccd-orchestrator.
-1. `./scripts/install_stabilize.sh`
+1. `./scripts/install_stabilize_cloudlab.sh`
 2. Start a new login shell,
-3. `./scripts/setup_containerd.sh`
+3. `./scripts/setup_containerd_cloudlab.sh`
 
 You can now start firecracker-containerd, clone the fccd-orchestrator repo, and start developing or testing. **IMPORTANT:** If at any point you need to restart the orchestrator or firecracker-containerd, you can use the `scripts/clean_fcctr.sh` script.
 
