@@ -1,7 +1,8 @@
 # CloudLab Guidelines
+This wiki page explains how to choose a CloudLab profile and machine for fccd-orchestrator. Once you have started the experiment, you can set it up for fccd-orchestrator by following [these guidelines](https://github.com/ease-lab/serverless_bench/blob/cloudlab/cloudlab/README.md).
 
 ## CloudLab Profile
-It is enough to use a base Ubuntu 18.04 profile. One such profile is [plamenpp/fccd](https://www.cloudlab.us/show-profile.php?uuid=77fc778c-cffc-11ea-9203-e4434b2381fc), which also allocates 200GB on ```/fccd```, which is helpful because CloudLab provides 16GB on ```/```. Once you have started the experiment, you can set it up for fccd-orchestrator by following [these guidelines](https://github.com/ease-lab/serverless_bench/blob/cloudlab/cloudlab/README.md).
+It is enough to use a base Ubuntu 18.04 profile. One such profile is [plamenpp/fccd](https://www.cloudlab.us/show-profile.php?uuid=77fc778c-cffc-11ea-9203-e4434b2381fc), which also allocates 200GB on ```/fccd```, which is helpful because CloudLab provides 16GB on ```/```.
 
 ## Nodes to Rent
 SSD-equipped nodes are required for us. [Full list of CloudLab nodes](https://docs.cloudlab.us/hardware.html)
