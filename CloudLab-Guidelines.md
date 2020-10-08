@@ -13,6 +13,7 @@ For the taps tests, it is required to increase the system's process identifier l
 ```
 sudo sysctl -w kernel.pid_max=4194303
 sudo sysctl -w kernel.threads-max=999999999
+sudo sysctl -w fs.file-max=500000
 ```
 
 There is a devmapper issue, which prevents disk space from being reclaimed if image snapshots are not cleaned up properly. This can happen during the development process when the orchestrator crashes. 
