@@ -21,7 +21,7 @@ Assuming you are at the root of the repository:
 
 	3.1. Start containerd `sudo containerd`. It is recommended to do this in another terminal. This can show an error `failed to load cni during init`. We will initialize CNI later.
 
-	3.2. Run `./scripts/cluster/create_multinode_cluster`. This will ask you the following: `All nodes need to be joined in the cluster. Have you joined all nodes? (y/n)` Do not answer with "yes" yet. You will also see a line like the following: `kubeadm join IP:PORT --token <token> --discovery-token-ca-cert-hash <hash>`. You will use this command to join worker nodes to the cluster.
+	3.2. Run `./scripts/cluster/create_multinode_cluster.sh`. This will ask you the following: `All nodes need to be joined in the cluster. Have you joined all nodes? (y/n)` Do not answer with "yes" yet. You will also see a line like the following: `kubeadm join IP:PORT --token <token> --discovery-token-ca-cert-hash <hash>`. You will use this command to join worker nodes to the cluster.
 
 4. On each worker node:
 
