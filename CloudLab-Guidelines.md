@@ -31,7 +31,7 @@ Assuming you are at the root of the repository:
 
 	4.3. Start firecracker-containerd `sudo PATH=$PATH /usr/local/bin/firecracker-containerd --config /etc/firecracker-containerd/config.toml`
 
-	4.4. Build and start the vHive host orchestrator `go build && sudo ./fccd-orchestrator`
+	4.4. Build and start the vHive host orchestrator `go build && sudo ./fccd-orchestrator`. **Note:** it is important to build the code before running tests.
 
 	4.5. Run the join command from 3.2. with `sudo`.
 
