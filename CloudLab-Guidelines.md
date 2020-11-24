@@ -1,8 +1,8 @@
 # CloudLab Guidelines
-This wiki page describes how to choose a CloudLab profile and machine for fccd-orchestrator. It also outlines a procedure to get the environment ready for fccd-orchestrator once the experiment is running.
+This wiki page describes how to set up the vHive infrastructure on CloudLab. 
 
 ## CloudLab Profile
-It is enough to use a base Ubuntu 18.04 profile. One such profile is [plamenpp/fccd](https://www.cloudlab.us/show-profile.php?uuid=77fc778c-cffc-11ea-9203-e4434b2381fc), which also allocates 200GB on ```/fccd```, which is helpful because CloudLab provides 16GB on ```/```.
+It is enough to use a base Ubuntu 18.04 image for each node and connect the nodes in a LAN. One profile which does this is [plamenpp/knative-fccd](https://www.cloudlab.us/show-profile.php?uuid=c8fb47db-2013-11eb-b7c5-e4434b2381fc). This profile also allocates 200GB on ```/fccd```, which is helpful because CloudLab provides 16GB on ```/```.
 
 ## Nodes to Rent
 SSD-equipped nodes are required for us. [Full list of CloudLab nodes](https://docs.cloudlab.us/hardware.html)
@@ -10,15 +10,12 @@ SSD-equipped nodes are required for us. [Full list of CloudLab nodes](https://do
 List of tested nodes: xl170 on Utah, rs440 on Mass, m400 on OneLab. All of these machines are SSD-equipped. The xl170 are normally less occupied than the other two.
 
 ## Set up environment
-### Prerequisites
-1. Enter your public key in GitHub.
-2. Configure your email and user for Git.
-3. Clone the fccd-orchestrator repository.
+1. Clone the vHive repository on each node
+`git clone https://github.com/ease-lab/vhive-orchestrator.git`
 
-### Setup
-Assuming you are at the root of fccd-orchestrator and you are the root user.
-1. `./scripts/setup.sh`
-2. Start a new login shell
+Assuming you are at the root of the repository:
+2. Run `./scripts/cloudlab/setup_node.sh` on each node. This script can print `Command failed` when creating the devmapper. This is fine.
+3. Start a new login shell
 3. `./scripts/cloudlab/setup_containerd.sh`
 4. `./scripts/create_devmapper.sh`
 
