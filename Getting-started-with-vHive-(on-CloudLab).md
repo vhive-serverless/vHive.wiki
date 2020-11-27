@@ -39,7 +39,7 @@ Assuming you are at the root of the repository:
 
 3. In a new terminal, start firecracker-containerd `sudo PATH=$PATH /usr/local/bin/firecracker-containerd --config /etc/firecracker-containerd/config.toml`
 
-4. Build and start the vHive host orchestrator `go build && sudo ./fccd-orchestrator`. **Note:** it is important to build the code before running tests.
+4. Build and start the vHive host orchestrator `go build && sudo ./fccd-orchestrator`. **Note:** it is important to build the code before running tests. If `go` is not found, type `source /etc/profile`.
 
 
 ### On the master, **once all workers are all set**
