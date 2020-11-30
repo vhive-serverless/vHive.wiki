@@ -24,7 +24,7 @@ List of tested nodes on CloudLab: xl170 on Utah, rs440 on Mass, m400 on OneLab. 
 ### On each node
 
 1. Clone the vHive repository
-`git clone https://github.com/ease-lab/vhive-orchestrator.git`
+`git clone https://github.com/ease-lab/vhive.git`
 
 Assuming you are at the root of the repository:
 
