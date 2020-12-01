@@ -65,7 +65,7 @@ Congrats, your KNative cluster is ready!
 
 
 ## Deploy functions
-You can configure the types and the number of functions to deploy in `examples/deployer/functions.json`. Then, type:
+You can configure the types and the number of functions to deploy in `examples/deployer/functions.json`. Then, type on the master node:
 
 ```
 go run examples/deployer/client.go
@@ -74,10 +74,17 @@ go run examples/deployer/client.go
 Note that there are runtime arguments that you can specify if necessary. The script writes the deployed functions' URLs in a file (`urls.txt` by default).
 
 ## Invoke functions
-To invoke the functions by typing:
+To invoke the functions by typing (on any node of the kubernetes cluster):
 
 ```
 go run examples/invoker/client.go
 ```
 
 Note that there are runtime arguments (e.g., RPS or requests-per-second target, experiment duration) that you can specify if necessary. After invoking the functions from the input file (urls.txt by default), the script writes the measured latencies to an output file (`lat.csv` by default) for further analysis.
+
+## Delete deployed functions
+
+Type on the master node:
+```
+kn service delete --all
+```
