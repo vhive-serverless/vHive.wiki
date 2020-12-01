@@ -63,5 +63,21 @@ sudo kubeadm join <IP>:<PORT> --token <token> --discovery-token-ca-cert-hash <ha
 
 Congrats, your KNative cluster is ready!
 
+
 ## Deploy functions
-work in progress
+You can configure the types and the number of functions to deploy in `examples/deployer/functions.json`. Then, type:
+
+```
+go run examples/deployer/client.go
+```
+
+Note that there are runtime arguments that you can specify if necessary. The script writes the deployed functions' URLs in a file (`urls.txt` by default).
+
+## Invoke functions
+To invoke the functions by typing:
+
+```
+go run examples/invoker/client.go
+```
+
+Note that there are runtime arguments (e.g., RPS or requests-per-second target, experiment duration) that you can specify if necessary. After invoking the functions from the input file (urls.txt by default), the script writes the measured latencies to an output file (`lat.csv` by default) for further analysis.
