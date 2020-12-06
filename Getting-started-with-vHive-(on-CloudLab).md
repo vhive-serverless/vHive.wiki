@@ -13,7 +13,7 @@ List of tested nodes on CloudLab: xl170 on Utah, rs440 on Mass, m400 on OneLab. 
 
 1. Copy the ssh keys that you use to authenticate on GitHub to all the nodes and type `eval "$(ssh-agent -s)" && ssh-add` to allow ssh authentication in the background. 
 
-2. Install `gcc` and `g++` packages on all the nodes.
+2. Install `acl`, `make`, `gcc` and `g++` packages on all the nodes.
 
 3. Check that on the worker nodes all the Firecracker pre-requisites (e.g., KVM virtualization is enabled) are satisfied, by following this [guide](https://github.com/firecracker-microvm/firecracker/blob/master/docs/getting-started.md).
 
