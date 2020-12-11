@@ -2,6 +2,16 @@
 1. Firecracker-containerd needs to be started on the machine.
 2. After each experiment, run the cleanup script `./scripts/clean_fcctr.sh`
 
+## MinIO preparation
+In order to run the s3 workloads, a MinIO server needs to be set up which hosts the input files to the workloads.
+
+1. `./install_minio.sh`
+2. In a new terminal, `./start_minio_server.sh`
+3. `./create_minio_bucket.sh`
+4. `put_in_bucket.sh`
+
+Now the input files exist in a MinIO bucket.
+
 ## Running the benchmark
 A benchmark needs to be run for each workload.
 
