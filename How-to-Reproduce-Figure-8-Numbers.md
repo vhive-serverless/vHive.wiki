@@ -10,7 +10,7 @@ In order to run the s3 workloads, a MinIO server needs to be set up which hosts 
 3. `./create_minio_bucket.sh http://128.110.154.189:9000`. Replace with the IP and port of the created minio server.
 4. `put_in_bucket.sh`
 
-Now the input files exist in a MinIO bucket called myminio/mybucket. You can view them by doing `mc ls mymiyio/mybucket`. 
+Now the input files exist in a MinIO bucket called myminio/mybucket. You can view them by doing `mc ls myminio/mybucket`. 
 
 ## Running the benchmark
 A benchmark needs to be run for each workload.
