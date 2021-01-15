@@ -50,7 +50,7 @@ Assuming you are at the root of the repository:
 
 ### On each worker node
 
-Add all worker nodes to the Kubernetes cluster by typing the command **on each worker** given by to you on the master node:
+Add all worker nodes to the Kubernetes cluster by typing the command **on each worker** given to you on the master node:
 ```
 sudo kubeadm join <IP>:<PORT> --token <token> --discovery-token-ca-cert-hash <hash>
 ```
