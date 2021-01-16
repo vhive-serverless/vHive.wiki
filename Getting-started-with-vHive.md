@@ -1,4 +1,4 @@
-# vHive Setup Guidelines (on CloudLab)
+# vHive Setup Guidelines
 This wiki page describes how to set up vHive on CloudLab. 
 
 ### CloudLab Profile
