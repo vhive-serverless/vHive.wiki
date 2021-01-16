@@ -1,5 +1,5 @@
 # vHive Setup Guidelines
-This wiki page describes how to set up vHive on CloudLab. 
+This wiki page describes how to set up vHive. These guidelines list the instructions for setting up a serverless cluster on CloudLab but can be readily applied to any setting with x86 machines, running Ubuntu 18.04 with root access, with hardware virtualization support.
 
 ### CloudLab Profile
 It is recommended to use a base Ubuntu 18.04 image for each node and connect the nodes in a LAN. You can use our CloudLab profile that is called [plamenpp/knative-fccd](https://www.cloudlab.us/show-profile.php?uuid=c8fb47db-2013-11eb-b7c5-e4434b2381fc). This profile allocates 200GB on ```/fccd```, which is helpful because CloudLab provides 16GB on ```/```.
