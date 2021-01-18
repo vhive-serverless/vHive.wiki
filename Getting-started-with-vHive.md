@@ -80,7 +80,7 @@ To invoke the functions by typing (on any node of the Kubernetes cluster):
 go run examples/invoker/client.go
 ```
 
-Note that there are runtime arguments (e.g., RPS or requests-per-second target, experiment duration) that you can specify if necessary. After invoking the functions from the input file (urls.txt by default), the script writes the measured latencies to an output file (`lat.csv` by default) for further analysis.
+Note that there are runtime arguments (e.g., RPS or requests-per-second target, experiment duration) that you can specify if necessary. After invoking the functions from the input file (urls.txt by default), the script writes the measured latencies to an output file (`rps<RPS>_lat.csv` by default, where <RPS> is the observed requests-per-sec value) for further analysis.
 
 ## Delete deployed functions
 
