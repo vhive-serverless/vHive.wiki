@@ -1,28 +1,25 @@
-# vHive Setup Guidelines
-This wiki page describes how to set up vHive. These guidelines list the instructions for setting up a serverless cluster on CloudLab but can be readily applied to any setting with x86 machines, running Ubuntu 18.04 with root access, with hardware virtualization support.
+# vHive setup guidelines
 
-### CloudLab Profile
-It is recommended to use a base Ubuntu 18.04 image for each node and connect the nodes in a LAN. You can use our CloudLab profile that is called [plamenpp/knative-fccd](https://www.cloudlab.us/show-profile.php?uuid=c8fb47db-2013-11eb-b7c5-e4434b2381fc). This profile allocates 200GB on ```/fccd```, which is helpful because CloudLab provides 16GB on ```/```.
+This wiki page describes how to set up vHive serverless cluster. These guide describes the instructions for setting up an N-node serverless cluster. We tested these instructions by setting up a **2-node** cluster on [CloudLab](https://www.cloudlab.us), using any of the following machines: xl170 on Utah, rs440 on Mass, m400 on OneLab. The users can consider other SSD-based machines.
 
-### Nodes to Rent
-SSD-equipped nodes are highly recommended. We suggest renting nodes on Cloudlab as their service is available to researchers world-wide. Full list of CloudLab nodes can be found [here](https://docs.cloudlab.us/hardware.html)
+## Host platform requirements
 
-List of tested nodes on CloudLab: xl170 on Utah, rs440 on Mass, m400 on OneLab. All of these machines are SSD-equipped. The xl170 are normally less occupied than the other two.
+### Hardware
 
-## Pre-requisites
+1. Two x86 servers in the same network. We have not tried vHive with Arm but it may not be hard to port because Firecracker supports Arm64 ISA.
 
-1. Copy the ssh keys that you use to authenticate on GitHub to all the nodes and type `eval "$(ssh-agent -s)" && ssh-add` to allow ssh authentication in the background. 
+2. Hardware support for virtualization and KVM. Note: Nested virtualization is supported provided that KVM is available.
 
-2. Install the dependencies on all the nodes:
-```
-sudo apt install -y acl bc dmsetup gcc g++ make
-```
-
-3. Check that on the worker nodes all the Firecracker pre-requisites (e.g., KVM virtualization is enabled) are satisfied, by following this [guide](https://github.com/firecracker-microvm/firecracker/blob/master/docs/getting-started.md).
+3. The root partition of the host filesystem should be mounted on an **SSD**. that is critical for snapshot-based cold-starts. We expect vHive to work on machines that use HDDs but there could be timeout-related issues with large Docker images (>1GB).
 
 
+### Software
+1. Ubuntu/Debian with root access and `apt` package manager on the host (tested on Ubuntu 18.04, v4.15). Other OS-es should work too but they require changes in our setup scripts.
 
-## Set up Knative cluster
+2. Passwordless SSH. Copy the SSH keys that you use to authenticate on GitHub to all the nodes and type `eval "$(ssh-agent -s)" && ssh-add` to allow ssh authentication in the background. 
+
+
+## Set up serverless (Knative) cluster
 
 ### On each node
 
@@ -77,7 +74,7 @@ go run examples/deployer/client.go
 Note that there are runtime arguments that you can specify if necessary. The script writes the deployed functions' URLs in a file (`urls.txt` by default).
 
 ## Invoke functions
-To invoke the functions by typing (on any node of the kubernetes cluster):
+To invoke the functions by typing (on any node of the Kubernetes cluster):
 
 ```
 go run examples/invoker/client.go
@@ -91,3 +88,17 @@ Type on the master node:
 ```
 kn service delete --all
 ```
+
+## CloudLab deployment notes
+
+### CloudLab Profile
+It is recommended to use a base Ubuntu 18.04 image for each node and connect the nodes in a LAN. You can use our CloudLab profile that is called [plamenpp/knative-fccd](https://www.cloudlab.us/show-profile.php?uuid=c8fb47db-2013-11eb-b7c5-e4434b2381fc). This profile allocates 200GB on ```/fccd```, which is helpful because CloudLab provides 16GB on ```/```.
+
+### Nodes to Rent
+SSD-equipped nodes are highly recommended. We suggest renting nodes on Cloudlab as their service is available to researchers world-wide. Full list of CloudLab nodes can be found [here](https://docs.cloudlab.us/hardware.html).
+
+List of tested nodes on CloudLab: xl170 on Utah, rs440 on Mass, m400 on OneLab. All of these machines are SSD-equipped. The xl170 are normally less occupied than the other two.
+
+## Known issues
+
+There is a Kubernetes/Knative [problem](https://github.com/ease-lab/vhive/issues/94) with Calico installation that appeared on a 3+ node cluster (i.e., with one master and 2+ workers). We are currently investigating it.
