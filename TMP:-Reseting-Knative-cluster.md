@@ -5,7 +5,7 @@ To clean up the resources
 # delete all alive instances (queue proxies and other non-MicroVM containers)
 kn service delete --all
 
-kubeadm reset --cri-socket /etc/firecracker-containerd/fccd-cri.sock -f
+sudo kubeadm reset --cri-socket /etc/firecracker-containerd/fccd-cri.sock -f
 # Kill MicroVMs and clean up the resources
 sudo pkill -INT vhive
 sudo pkill -INT firec
