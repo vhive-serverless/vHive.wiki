@@ -1,3 +1,5 @@
+# To be deleted when automated
+
 Cleaning (necessary after firecracker-containerd and firecracker code changes):
 ```
 make clean # firecracker-containerd components
