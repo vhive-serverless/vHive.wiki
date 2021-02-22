@@ -11,3 +11,42 @@ To list the relevant iptables rules:
 ```
 sudo iptables-save | grep ELATED,ESTABLISHED && sudo iptables-save | grep 5_tap && sudo iptables-save | grep eno49
 ```
+
+## Running a chain of 2 functions, one calling another
+
+### Deploy functions
+
+Deploy `producer.*` and `consumer.*` functions using the following YAML:
+```
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  namespace: default
+spec:
+  template:
+    spec:
+      containers:
+        - image: crccheck/hello-world:latest # Stub image. See https://github.com/ease-lab/vhive/issues/68
+          ports:
+            - name: h2c # For GRPC support
+              containerPort: 50051
+          env:
+            - name: GUEST_PORT # Port on which the firecracker-containerd container is accepting requests
+              value: "50051"
+            - name: GUEST_IMAGE # Container image to use for firecracker-containerd container
+              value: "vhiveease/vhive-bench:latest"
+```
+
+with the command:
+```
+kn service apply [producer|consumer] -f producer-consumer.yaml --concurrency-target 1 --scale 1
+```
+
+### Build a framework for latency analysis
+```
+git clone --single-branch --branch deployment https://github.com/ease-lab/vhive-bench.git
+cd vhive-bench
+sudo bash initialize_machine.sh
+mkdir latency-samples
+./main -o latency-samples -g endpoints -c experiments/tests/vhive/data-transfer.json
+```
