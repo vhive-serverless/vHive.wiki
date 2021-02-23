@@ -1,4 +1,6 @@
-## This is a temporary page, will be deleted
+# This is a temporary page, will be deleted
+
+## How to enable internet access inside a VM
 Assuming host interface `eno49` and the MicroVM's tap name is `5_tap`
 ```
 sudo iptables -t nat -A POSTROUTING -o eno49 -j MASQUERADE
