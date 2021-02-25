@@ -6,6 +6,6 @@ cd vhive
 ./scripts/cluster/create_one_node_cluster.sh no-vhive
 # wait for the containers to boot up using 
 watch kubectl get pods -A
-# once all the containers are ready/complete
-kn kn service apply helloworld -f *.yaml
+# once all the containers are ready/complete, you may start Knative functions
+kn service apply
 ```
