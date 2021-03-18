@@ -1,3 +1,5 @@
+# To be incorporated into the `docs` folder
+
 ## Cri Tests on bare metal
 ```bash
 ./scripts/cloudlab/setup_node.sh
