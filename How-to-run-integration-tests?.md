@@ -20,16 +20,20 @@ go test ./ -v -race -cover
 ./scripts/github_runner/clean_cri_runner.sh
 ```
 
-## Integration tests
+## Integration tests on bare metal
 ```bash
-./vhive/scripts/cloudlab/setup_node.sh
+./scripts/cloudlab/setup_node.sh
+sudo apt-get install numactl linux-tools-`uname -r` -y
+ln -s /usr/bin/python3 /usr/bin/python
+./scripts/install_pmutools.sh
+
 go build -race -v -a ./...
 make test
 # clean
 ./scripts/clean_fcctr.sh
 ```
 ```bash
-./vhive/scripts/cloudlab/setup_node.sh
+./scripts/cloudlab/setup_node.sh
 go build -race -v -a ./...
 make test-man-bench
 # clean
