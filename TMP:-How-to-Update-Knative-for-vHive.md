@@ -1,3 +1,5 @@
+# To be incorporated into the `docs` folder
+
 This wiki page describes how to make changes to Knative Serving and use the changed version of Knative in vHive.
 
 ## Get Knative
