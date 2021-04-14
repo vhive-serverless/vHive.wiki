@@ -91,7 +91,10 @@ kn service delete --all
 
 ## Setup a single-node cluster (master and worker functionality on the same node)
 
-```
+```bash
+# using the autostart script 
+scripts/cloudlab/start_onenode_vhive_cluster.sh <folder to store logs>
+# manual (without using the autostart script)
 ./scripts/cloudlab/setup_node.sh
 sudo containerd
 sudo PATH=$PATH /usr/local/bin/firecracker-containerd --config /etc/firecracker-containerd/config.toml
