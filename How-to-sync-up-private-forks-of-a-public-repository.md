@@ -1,6 +1,12 @@
 ## Regular commits
 
-Github does not offer automation, like Pull Requests, across private/public forks. One needs to push changes manually.
+Github does not offer automation, like Pull Requests, across private/public forks. One needs to push changes manually:
+```
+# Change directory to your forked repo
+git fetch upstream
+git checkout main
+git merge upstream/main
+```
 
 ## Git LFS synchronization
 
