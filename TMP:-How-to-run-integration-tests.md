@@ -7,14 +7,15 @@
 sudo containerd
 sudo /usr/local/bin/firecracker-containerd --config /etc/firecracker-containerd/config.toml
 source /etc/profile && go build && sudo ./vhive
-# create k8s cluster
+# in new termical, create a k8s cluster
+cd vhive
 ./scripts/cluster/create_one_node_cluster.sh
 # wait for the pods to boot up
-kubectl get pods -A
+watch kubectl get pods -A
 # deploy functions
-kn service apply helloworld -f ./../configs/knative_workloads/helloworld.yaml
-kn service apply helloworldserial -f ./../configs/knative_workloads/helloworldSerial.yaml
-kn service apply pyaes -f ./../configs/knative_workloads/pyaes.yaml
+kn service apply helloworld -f ./configs/knative_workloads/helloworld.yaml
+kn service apply helloworldserial -f ./configs/knative_workloads/helloworldSerial.yaml
+kn service apply pyaes -f ./configs/knative_workloads/pyaes.yaml
 # run tests
 cd cri
 go test ./ -v -race -cover
