@@ -12,6 +12,8 @@ cd vhive
 ./scripts/cluster/create_one_node_cluster.sh
 # wait for the pods to boot up
 watch kubectl get pods -A
+# Setup local registry
+go run ./examples/registry/populate_registry.go -imageFile ./examples/registry/images.txt
 # deploy functions
 kn service apply helloworld -f ./configs/knative_workloads/helloworld.yaml
 kn service apply helloworldserial -f ./configs/knative_workloads/helloworldSerial.yaml
