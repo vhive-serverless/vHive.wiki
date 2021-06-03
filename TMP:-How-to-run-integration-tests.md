@@ -16,6 +16,7 @@ watch kubectl get pods -A
 go run ./examples/registry/populate_registry.go -imageFile ./examples/registry/images.txt
 # deploy functions
 kn service apply helloworld -f ./configs/knative_workloads/helloworld.yaml
+kn service apply helloworldlocal -f ./configs/knative_workloads/helloworld_local.yaml
 kn service apply helloworldserial -f ./configs/knative_workloads/helloworldSerial.yaml
 kn service apply pyaes -f ./configs/knative_workloads/pyaes.yaml
 # run tests
