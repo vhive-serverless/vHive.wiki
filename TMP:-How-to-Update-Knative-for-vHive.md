@@ -11,16 +11,9 @@ This wiki page describes how to make changes to Knative Serving and use the chan
       ```
    2. Install `go` (1.14 or later); already installed on CloudLab.
    3. Install `git`; already installed on CloudLab.
-2. Install `docker`:
-   ```bash
-   sudo apt install docker.io
-   chown -R $USER:docker ~/.docker  # fixes a CloudLab bug?
-   sudo usermod -aG docker $USER
-   ```
-3. Logout and login again for changes to take effect.
 4. Login to Docker Hub account that the Knative images will be pushed to.
    ```bash
-   docker login
+   ko login index.docker.io -u <DOCKERHUB USERNAME> -p <DOCKERHUB PASSWORD>
    ```
 5. [Set up your environment](https://github.com/knative/serving/blob/main/DEVELOPMENT.md#set-up-your-environment) for building:
    ```bash
@@ -28,7 +21,7 @@ This wiki page describes how to make changes to Knative Serving and use the chan
    export GOROOT=$(go env GOROOT)
    export GOPATH="$HOME/go"
    export PATH="${PATH}:${GOPATH}/bin"
-   export KO_DOCKER_REPO='docker.io/<DOCKER HUB USERNAME>'
+   export KO_DOCKER_REPO='docker.io/<DOCKERHUB USERNAME>'
    EOF
    ```
    - `<DOCKER HUB USERNAME>` must be the same username that you used to login in the previous step.
