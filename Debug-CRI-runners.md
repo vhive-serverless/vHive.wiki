@@ -8,6 +8,13 @@ export HOSTNAME=cloudlab
 # More than 1 runners per machine do not work currently
 /scripts/github_runner/start_runners.sh 1 https://github.com/<OWNER>/<REPO> <Github Access key> cri
 ```
+You can SSH into the container using:
+```bash
+# find out the container name using
+docker ps
+# open a terminal inside the container
+docker exec -it <container name> bash
+```
 If something goes wrong and you want to re-spawn the runner:
 ```bash
 /scripts/github_runner/start_runners.sh 1 https://github.com/<OWNER>/<REPO> <Github Access key> cri restart
