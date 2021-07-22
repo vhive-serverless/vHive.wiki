@@ -1,4 +1,4 @@
-You can use the image to build/test/develop vHive inside a kind container. This image is preconfigured to run a single node Kubernetes cluster inside a container and contains packages to setup vHive on top of it.
+You can a kind cluster to run CRI tests for your forked repo.
 ```bash
 # Set up the host (the same script as for the self-hosted GitHub CI runner)
 ./scripts/github_runner/setup_runner_host.sh
