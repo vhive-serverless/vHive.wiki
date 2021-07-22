@@ -8,5 +8,9 @@ export HOSTNAME=cloudlab
 # More than 1 runners per machine do not work currently
 /scripts/github_runner/start_runners.sh 1 https://github.com/<OWNER>/<REPO> <Github Access key> cri
 ```
+If something goes wrong and you want to re-spawn the runner:
+```bash
+/scripts/github_runner/start_runners.sh 1 https://github.com/<OWNER>/<REPO> <Github Access key> cri restart
+```
 You should be able to see the runner listed on your repo after a few minutes and should be able to run your tests there.
 If you want to setup the vHive cluster manually inside a kind container, [refer this](https://github.com/ease-lab/vhive/blob/main/docs/developers_guide.md#deploying-single-node-container-environment).
