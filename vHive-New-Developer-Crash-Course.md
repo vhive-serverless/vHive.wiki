@@ -8,4 +8,7 @@
 * In many cases, Golang will be one of your main languages in these projects. You need to read and solve all the exercises in the [Tour of Go tutorial](https://tour.golang.org/welcome/1). (would take ~2 days).
 * an extra [tutorial](https://kubernetes.io/docs/tutorials/kubernetes-basics/) on Kubernetes
 * Knative [get-started](https://knative.dev/docs/serving/getting-started-knative-app/) guide (don’t dig deeper than that for now, no exercises besides the vhive quickstart guide). try to understand the difference between a classic kubernetes deployment and Knative
+
+## Lectures and Tutorials
 * Dmitrii's lecture on public cloud in the OS course 2021, [Google slides](https://docs.google.com/presentation/d/1v1RGDKT85tpny4SwXxlWK-ZSrRqsiDJDFkzZo6DZMqc/edit?usp=sharing)
+* Dmitrii's lecture on serverless computing at ASPLOS'22 tutorial, [YouTube](https://www.youtube.com/watch?v=GtNN5yXX-vg&list=PLVdxPJaekjWqBsEUwnrYRQCaMqvcDVsBE&index=1&t=1s)
