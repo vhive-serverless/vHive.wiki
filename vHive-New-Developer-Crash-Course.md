@@ -1,4 +1,4 @@
-* Access to our compute infra: create an account on [cloudlab.us](http://cloudlab.us/), request to join the RPerf (EASE lab@UoEdi) or faas-sched (EASL Lab@ETHZ) project there. You can rent xl170 and other low-end machines (because they are available more often) for your work.
+* Access to our compute infra: create an account on [cloudlab.us](http://cloudlab.us/), request to join the ntu-serverless (NTU Singapore), RPerf (EASE lab@UoEdi) or faas-sched (EASL Lab@ETHZ) project there. You can rent xl170 and other low-end machines (because they are available more often) for your work.
 * Read an overview [paper](https://cacm.acm.org/magazines/2021/5/252179-what-serverless-computing-is-and-should-become/fulltext) about serverless computing, its current state and limitations. Feel free to ask any question on these channels: 
   * #serverless-projects, for EASE Lab contributors only
   * #vhive-serverless-reserch on Firecracker Slack, for external contributors.
