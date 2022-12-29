@@ -21,3 +21,25 @@ If something goes wrong and you want to re-spawn the runner:
 ```
 You should be able to see the runner listed on your repo after a few minutes and should be able to run your tests there.
 If you want to setup the vHive cluster manually inside a kind container, [refer this](https://github.com/ease-lab/vhive/blob/main/docs/developers_guide.md#deploying-single-node-container-environment).
+
+## How to set up a runner for Firecracker CRI tests in multipass
+
+On host:
+```
+sudo apt -y install bridge-utils cpu-checker libvirt-clients libvirt-daemon qemu qemu-kvm
+./vHive/scripts/github_runner/setup_runner_host.sh
+sudo snap connect multipass:libvirt
+kvm-ok
+# Lunch a VM
+multipass launch 20.04 --cpus=8 --mem=16G --disk=40G
+multipass shell <NAME>
+```
+
+In the guest:
+```
+sudo apt -y install bridge-utils cpu-checker libvirt-clients libvirt-daemon qemu qemu-kvm
+./vHive/scripts/github_runner/setup_runner_host.sh
+kvm-ok
+
+./vHive/scripts/github_runner/start_runners.sh <...>
+```
