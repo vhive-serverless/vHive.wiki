@@ -25,7 +25,7 @@ This wiki page describes how to make changes to Knative Serving and use the chan
    EOF
    ```
    - `<DOCKER HUB USERNAME>` must be the same username that you used to login in the previous step.
-6. Git clone your fork:
+6. Git clone your fork. We maintain our serving branch as a pull request [here](https://github.com/ease-lab/serving/pull/8):
    ```bash
    git clone --branch=<FEATURE BRANCH> https://github.com/ease-lab/serving
    cd serving
