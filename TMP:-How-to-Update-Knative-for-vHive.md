@@ -37,19 +37,20 @@ This wiki page describes how to make changes to Knative Serving and use the chan
    git checkout <NEW LOCAL BRANCH>
    ```
 8. We maintain our serving branch as a pull request [here](https://github.com/ease-lab/serving/pull/10). Take this as reference and make changes accordingly.
+
 9. Generate new Knative YAMLs (by building the relevant Docker images and uploading them to Docker Hub too):
    ```bash
    ./hack/generate-yamls.sh . new-yamls.txt
    ```
 10. Copy the generated Knative YAMLs to a well-known location:
-   ```bash
-   mkdir -p ~/new-yamls
-   cp $(cat new-yamls.txt) ~/new-yamls
-   ```
+       ```bash
+       mkdir -p ~/new-yamls
+       cp $(cat new-yamls.txt) ~/new-yamls
+       ```
 11. Copy the generated Knative YAMLs to your local machine if you have used a remote server---**execute the following on your local machine**:
-   ```bash
-   # Say, you are at the root of ease-lab/vhive repository...
-   rsync -zr <HOSTNAME>:new-yamls/ configs/knative_yamls/ --progress=info2
-   ```
+       ```bash
+       # Say, you are at the root of ease-lab/vhive repository...
+       rsync -zr <HOSTNAME>:new-yamls/ configs/knative_yamls/ --progress=info2
+       ```
 12. Update the `vhive/configs/knative_yamls` with newly generated yamls.
 13. Commit and push/merge your changes to/at both repos!
