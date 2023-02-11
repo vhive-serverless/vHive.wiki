@@ -25,23 +25,31 @@ This wiki page describes how to make changes to Knative Serving and use the chan
    EOF
    ```
    - `<DOCKER HUB USERNAME>` must be the same username that you used to login in the previous step.
-6. Git clone your fork. We maintain our serving branch as a pull request [here](https://github.com/ease-lab/serving/pull/8):
+6. Git clone your fork.
    ```bash
-   git clone --branch=<FEATURE BRANCH> https://github.com/ease-lab/serving
+   git clone https://github.com/ease-lab/serving
    cd serving
    ```
-7. Generate new Knative YAMLs (by building the relevant Docker images and uploading them to Docker Hub too):
+7. Add knative/serving as an upstream and pull the version branch.
+   ```bash
+   git remote add upstream https://github.com/knative/serving.git
+   git pull upstream <FEATURE BRANCH>:<NEW LOCAL BRANCH>
+   git checkout <NEW LOCAL BRANCH>
+   ```
+8. We maintain our serving branch as a pull request [here](https://github.com/ease-lab/serving/pull/10). Take this as reference and make changes accordingly.
+9. Generate new Knative YAMLs (by building the relevant Docker images and uploading them to Docker Hub too):
    ```bash
    ./hack/generate-yamls.sh . new-yamls.txt
    ```
-8. Copy the generated Knative YAMLs to a well-known location:
+10. Copy the generated Knative YAMLs to a well-known location:
    ```bash
    mkdir -p ~/new-yamls
    cp $(cat new-yamls.txt) ~/new-yamls
    ```
-9. Copy the generated Knative YAMLs to your local machine if you have used a remote server---**execute the following on your local machine**:
+11. Copy the generated Knative YAMLs to your local machine if you have used a remote server---**execute the following on your local machine**:
    ```bash
    # Say, you are at the root of ease-lab/vhive repository...
    rsync -zr <HOSTNAME>:new-yamls/ configs/knative_yamls/ --progress=info2
    ```
-10. Commit and push/merge your changes to/at both repos!
+12. Update the `vhive/configs/knative_yamls` with newly generated yamls.
+13. Commit and push/merge your changes to/at both repos!
