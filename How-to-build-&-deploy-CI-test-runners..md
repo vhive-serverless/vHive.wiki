@@ -23,5 +23,5 @@ cd vhive
 ## Setup a daily cron job
 Add this to your crontab to restart the runners daily at 00:00
 ```bash
-00 00 * * * [path to vHive]/start_runners.sh <num of runners> https://github.com/<OWNER>/<REPO> <Github Access key> <[integ, cri]> [restart]
+00 00 * * * [path to vHive]/start_runners.sh <num of runners> https://github.com/<OWNER>/<REPO> <Github Access key> <[integ, cri]> restart
 ```
