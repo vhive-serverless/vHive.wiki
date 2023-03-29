@@ -5,7 +5,7 @@ git clone https://github.com/ease-lab/vhive
 cd vhive
 docker build -f ./scripts/github_runner/Dockerfile.github_runner ./ -t vhiveease/integ_test_runner:ubuntu20base
 ```
-### CRI test runner
+### CRI test runner (to be deprecated)
 ```bash
 git clone https://github.com/ease-lab/vhive
 cd vhive
