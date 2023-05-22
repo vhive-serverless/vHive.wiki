@@ -4,8 +4,8 @@
 > [NTU ONLY] You may also get access to resources of the NTU SCSE cloud, depending on the project needs.
 
 2. Join the [vHive Slack](https://join.slack.com/t/vhivetutorials/shared_invite/zt-1fk4v71gn-nV5oev5sc9F4fePg3_OZMQ). Feel free to ask any question on these channels: 
-- #fyp-[stellar|vhive|edge]-projects, for the NTU HyScale contributors only;
-- #general in the vHive Community Slack, for external contributors.
+- `#fyp-[stellar|vhive|edge]-projects`, for the NTU HyScale contributors only;
+- `#general in the vHive Community Slack`, for external contributors.
 
 ***
 
