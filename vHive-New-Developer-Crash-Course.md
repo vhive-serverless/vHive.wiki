@@ -9,6 +9,10 @@
 
 ***
 
+## Master MIT's "The missing semester"
+
+This [course](https://missing.csail.mit.edu/) will teach you all the necessary practical skills you need as a systems programmer. Most of its contents should be familiar but please brush up on everything.
+
 ## Learning about Serverless
 
 3. Lectures and Tutorials
