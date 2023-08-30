@@ -3,7 +3,7 @@
 1. Access to the CloudLab compute infra: create an account on [cloudlab.us](http://cloudlab.us/), request to join the ntu-cloud (NTU Singapore), RPerf (EASE lab@UoEdi) or faas-sched (EASL Lab@ETHZ) project there. You can rent xl170 and other low-end machines (because they are available more often) for your work.
 > [NTU ONLY] You may also get access to resources of the NTU SCSE cloud, depending on the project needs.
 
-**NOTE: DO NOT USE vHIVE ON YOUR LOCAL LAPTOP/DESKTOP** to avoid configuration and incompatibility issues unless you know what you are doing.
+> NOTE: DO NOT USE vHIVE ON YOUR LOCAL LAPTOP/DESKTOP** to avoid configuration and incompatibility issues unless you know what you are doing.
 
 2. Join the [vHive Slack](https://join.slack.com/t/vhivetutorials/shared_invite/zt-1fk4v71gn-nV5oev5sc9F4fePg3_OZMQ). Feel free to ask any question on these channels: 
 - `#fyp-[stellar|vhive|edge]-projects`, for the NTU HyScale contributors only;
