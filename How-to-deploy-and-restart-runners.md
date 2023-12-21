@@ -38,7 +38,10 @@ Need to modify conf.json, the format is as following:
     }
   }
 }
-``` 
+```
+
+Note that in conf.json, for ghOrg, it's vhive-serverless, for ghPat, it should be your own account's Personal Access Token, as long as your account has the correct permissions for vhive-serverless org
+ 
 `<username>:<hostname-1/2/3>` is the ssh username and hostname, so if you use SCSE cloud nodes as runners, `<hostname-1/2/3>` should be their ip addresses.
 
 After modifying this, deploy the runners remotely by running:
