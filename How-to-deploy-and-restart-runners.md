@@ -49,6 +49,14 @@ After modifying this, deploy the runners remotely by running:
 ./deploy_runners
 ```
 
+If it gives out error like “dial unix: missing address”, use:
+```
+eval `ssh-agent`
+ssh-add ~/.ssh/<private_key>
+```
+Here `<private_key>` should be the key that has the ssh permission to all three runners, typically it's `id_rsa` 
+
+
 # Restart Runners
 On SCSE cloud, rebuild the three nodes and redeploy them.
 
