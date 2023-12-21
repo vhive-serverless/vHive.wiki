@@ -1,6 +1,6 @@
 # Deploy Runners
 Runners physical node configuration:
-Three nodes with 4C-8G, 100GB SSD.
+Three nodes with 4C-8G, 100GB SSD. Suggested system image: ubuntu-20.04-2nic
 One for integration test, one for gvisor-cri and one for firecracker-cri
 
 How to deploy the three nodes:
