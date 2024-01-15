@@ -1,20 +1,13 @@
 # Deploy Runners
 Runners physical node configuration:
-Three nodes with 4C-8G, 100GB storage. Suggested system image: ubuntu-20.04-2nic
+Four nodes with 4C-8G, 100GB storage. Suggested system image: ubuntu-20.04-2nic
 
-One for integration test, one for gvisor-cri and one for firecracker-cri
-
-How to deploy the three nodes:
-1. On the node that can access the three runners:
+How to deploy the four nodes:
+1. Build the runner deployer
 ```
-git clone https://github.com/vhive-serverless/vHive.git
-```
-2. Build the runner deployer
-```
-cd vHive/scripts/github_runner/
 go build .
 ```
-3. Modify the conf.json
+2. Modify the conf.json
 
 Need to modify conf.json, the format is as following:
 ```
@@ -35,6 +28,9 @@ Need to modify conf.json, the format is as following:
       "type": "integ",
       "num": 2,
       "restart": false
+    },
+    "<hostname-4>": {
+        "type": "profile"
     }
   }
 }
@@ -42,7 +38,7 @@ Need to modify conf.json, the format is as following:
 
 Note that in `conf.json`, for `ghOrg`, it's `vhive-serverless`, for `ghPat`, it should be your own account's Personal Access Token, as long as your account has the correct permissions for `vhive-serverless` org
  
-`<username>:<hostname-1/2/3>` is the ssh username and hostname, so if you use SCSE cloud nodes as runners, `<hostname-1/2/3>` should be their ip addresses.
+`<username>:<hostname-1/2/3/4>` is the ssh username and hostname, so if you use SCSE cloud nodes as runners, `<hostname-1/2/3/4>` should be their ip addresses.
 
 After modifying this, deploy the runners remotely by running:
 ```
@@ -54,7 +50,7 @@ If it gives out error like “dial unix: missing address”, use:
 eval `ssh-agent`
 ssh-add ~/.ssh/<private_key>
 ```
-Here `<private_key>` should be the key that has the ssh permission to all three runners, typically it's `id_rsa` 
+Here `<private_key>` should be the key that has the ssh permission to all four runners, typically it's `id_rsa` 
 
 
 # Restart Runners
