@@ -5,6 +5,7 @@ Four nodes with 4C-8G, 100GB storage. Suggested system image: ubuntu-20.04-2nic
 How to deploy the four nodes:
 1. Build the runner deployer
 ```
+cd vHive/scripts/github_runner
 go build .
 ```
 2. Modify the conf.json
