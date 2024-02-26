@@ -43,7 +43,7 @@ Note that in `conf.json`, for `ghOrg`, it's `vhive-serverless`, for `ghPat`, it 
 
 After modifying this, deploy the runners remotely by running:
 ```
-./deploy_runners
+./deploy_runners --loglvl=debug
 ```
 
 If it gives out error like “dial unix: missing address”, use:
@@ -53,6 +53,7 @@ ssh-add ~/.ssh/<private_key>
 ```
 Here `<private_key>` should be the key that has the ssh permission to all four runners, typically it's `id_rsa` 
 
+It is normal that this script doesn't success in one pass, simply re-run the deployment script after a while.
 
 # Restart Runners
 On SCSE cloud, rebuild the three nodes and redeploy them.
