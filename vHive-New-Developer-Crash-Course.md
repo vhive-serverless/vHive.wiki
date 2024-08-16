@@ -40,6 +40,7 @@ This [course](https://missing.csail.mit.edu/) will teach you all the necessary p
 
 ## Trying Serverless with vHive
 
-7. Once you get access to CloudLab or the SCSE cloud (don’t try vHive on your laptop, the installation may mess up your laptop settings!), try out vHive’s [quickstart guide](https://github.com/ease-lab/vhive/blob/main/docs/quickstart_guide.md). Please report anything inconsistent, unclear, or confusing and suggest improvements. This would greatly help the community (24+ universities, 6+ companies as of 2023).
+10. Once you get access to CloudLab or the CCDS cloud (don’t try vHive on your laptop, the installation may mess up your laptop settings!), try out vHive’s [quickstart guide](https://github.com/ease-lab/vhive/blob/main/docs/quickstart_guide.md). Please report anything inconsistent, unclear, or confusing and suggest improvements. This would greatly help the community (24+ universities, 6+ companies as of 2023).
 
+11. You can use [k9s](https://github.com/derailed/k9s) to easily monitor and interact with Kubernetes.
 
