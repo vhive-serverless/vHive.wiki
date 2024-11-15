@@ -87,8 +87,9 @@ create a new conda environment:
 conda create -n vllm python=3.10
 conda activate vllm
 module load cuda/12.2.2
+module load git
 cd vllm/
 pip install -e .
 ```
-Install vllm from source would take around 10 minutes
+Install vllm from source would take around 10 minutes.
 
