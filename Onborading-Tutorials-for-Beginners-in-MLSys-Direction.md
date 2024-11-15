@@ -80,6 +80,7 @@ qsub -I -l select=1:ngpus=1 -l walltime=1:00:00 -P personal-<user-name> -q norma
 After entering the node, check `nvidia-smi`, you should see the following:
 ![image](https://github.com/user-attachments/assets/cab5283e-36d7-4639-8016-33197aae9f88)
 A A100-40GB GPU is already booked for you for an hour
+
 8. Install vllm from source
 create a new conda environment:
 ```
@@ -88,4 +89,5 @@ conda activate vllm
 cd vllm/
 pip install -e .
 ```
+Install vllm from source would take around 10 minutes
 
