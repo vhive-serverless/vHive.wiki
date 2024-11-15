@@ -86,6 +86,7 @@ create a new conda environment:
 ```
 conda create -n vllm python=3.10
 conda activate vllm
+module load cuda/12.2.2
 cd vllm/
 pip install -e .
 ```
