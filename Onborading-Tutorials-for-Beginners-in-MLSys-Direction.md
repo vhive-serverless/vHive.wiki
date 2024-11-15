@@ -88,8 +88,18 @@ conda create -n vllm python=3.10
 conda activate vllm
 module load cuda/12.2.2
 module load git
+module load gcc/10.3.0
 cd vllm/
-pip install -e .
+CUDACXX=/app/apps/cuda/12.2.2/bin/nvcc CC=/opt/cray/pe/gcc/10.3.0/bin/gcc pip install -e .
 ```
 Install vllm from source would take around 10 minutes.
+However, I've met problem in this step:
+```
+/var/tmp/pbs.8711014.pbs101/pip-build-env-_dhp5lja/overlay/lib/python3.10/site-packages/torch/include/c10/util/C++17.h:13:2: error: #error "You're trying to build PyTorch with a too old version of GCC. We need GCC 9 or later."
+```
+It seems that we should use gcc later than 9, however, I've already loaded `gcc/10.3.0` and have set it in environment variable, I tried:
+```
+export CC=/opt/cray/pe/gcc/10.3.0/bin/gcc
+```
+also doesn't help
 
