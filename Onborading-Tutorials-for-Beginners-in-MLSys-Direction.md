@@ -33,7 +33,59 @@ You can access the user guides from here: https://help.nscc.sg/aspire2a/user-gui
 3. After successfully login, you will see the following information:
 ![image](https://github.com/user-attachments/assets/0d620541-2a7f-4ae4-8be0-288ce8fdee6a)
 This information aims to remind you about your past usage. Each person has around 1500 hours of GPU usage.
-4. Clone vllm
+4. Configure your private key.
+First, since port 22 is banned on NSCC, configure ssh to use 443 instead:
+```
+cat <<EOF >> ~/.ssh/config
+Host github.com
+  Hostname ssh.github.com
+  Port 443
+EOF
+chmod 600 ~/.ssh/config
+```
+Then, configure your private key to access github, for example, `~/.ssh/id_rsa`
+```
+chmod 600 ~/.ssh/id_rsa
+eval `ssh-agent`
+ssh-add ~/.ssh/id_rsa
+```
+Try ssh to github:
+```
+ssh git@github.com
+```
+The following texts indicates you have succeeded:
+```
+PTY allocation request failed on channel 0
+Hi <github ID>! You've successfully authenticated, but GitHub does not provide shell access.
+```
+5. Install conda
+```
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+bash Miniconda3-latest-Linux-x86_64.sh -b -p $HOME/miniconda3
+$HOME/miniconda3/bin/conda init
+```
+6. Clone vllm
 For this tutorial, we're going to use our own fork of vllm in: https://github.com/vhive-serverless/vllm/tree/vanilla
 This is our forked version of vllm, we keep the version fixed at `v0.5.0`
+```
+git clone -b vanilla git@github.com:vhive-serverless/vllm.git
+```
+7. Book a GPU from NSCC and launch interactive bash
+From now on, we're going to book a real GPU from NSCC. 
+
+On the login node, execute the following:
+```
+qsub -I -l select=1:ngpus=1 -l walltime=1:00:00 -P personal-<user-name> -q normal
+```
+After entering the node, check `nvidia-smi`, you should see the following:
+![image](https://github.com/user-attachments/assets/cab5283e-36d7-4639-8016-33197aae9f88)
+A A100-40GB GPU is already booked for you for an hour
+8. Install vllm from source
+create a new conda environment:
+```
+conda create -n vllm python=3.10
+conda activate vllm
+cd vllm/
+pip install -e .
+```
 
