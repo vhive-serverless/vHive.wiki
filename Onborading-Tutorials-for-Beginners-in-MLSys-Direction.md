@@ -23,7 +23,7 @@ Open-source repo: https://github.com/vllm-project/vllm
 # Hands-on session
 Only reading paper is not enough for understanding, therefore we provide some hands-on session, which compromises a few simple tasks to lead you onboard.
 
-## Access GPU resources
+## Access GPU resources and try install vllm
 For this tutorial, we're going to use NSCC(National Super Computing Center) in Singapore, which offers free GPU resources to every university student at NTU.
 
 1. Login the nscc webpage through: https://user.nscc.sg/saml/
@@ -90,16 +90,27 @@ module load cuda/12.2.2
 module load git
 module load gcc/10.3.0
 cd vllm/
-CUDACXX=/app/apps/cuda/12.2.2/bin/nvcc CC=/opt/cray/pe/gcc/10.3.0/bin/gcc pip install -e .
+CUDACXX=/app/apps/cuda/12.2.2/bin/nvcc CC=/opt/cray/pe/gcc/10.3.0/bin/gcc CXX=/opt/cray/pe/gcc/10.3.0/bin/g++ pip install -e .
 ```
 Install vllm from source would take around 10 minutes.
-However, I've met problem in this step:
+
+9. Test LLM generation with vllm
+Write the following python script:
+```py
+from vllm import LLM, SamplingParams
+llm = LLM(model="facebook/opt-125m")
+prompts = [
+    "Welcome to LLM system research direction!",
+]
+sampling_params = SamplingParams(temperature=0, top_p=0.95)
+outputs = llm.generate(prompts, sampling_params)
+for output in outputs:
+    prompt = output.prompt
+    generated_text = output.outputs[0].text
+    print(f"Prompt: {prompt!r}, Generated text: {generated_text!r}")
 ```
-/var/tmp/pbs.8711014.pbs101/pip-build-env-_dhp5lja/overlay/lib/python3.10/site-packages/torch/include/c10/util/C++17.h:13:2: error: #error "You're trying to build PyTorch with a too old version of GCC. We need GCC 9 or later."
-```
-It seems that we should use gcc later than 9, however, I've already loaded `gcc/10.3.0` and have set it in environment variable, I tried:
-```
-export CC=/opt/cray/pe/gcc/10.3.0/bin/gcc
-```
-also doesn't help
+and executes it, see if the output is correct.
+
+## Training tasks
+TBD
 
