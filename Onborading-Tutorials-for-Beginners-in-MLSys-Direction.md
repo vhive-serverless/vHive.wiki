@@ -18,7 +18,7 @@ ServerlessLLM is an open-source cluster-level inference system. It offers server
 
 
 
-Open-source repo: https://github.com/vllm-project/vllm
+Open-source repo: https://github.com/ServerlessLLM/ServerlessLLM
 
 # Hands-on session
 Only reading paper is not enough for understanding, therefore we provide some hands-on session, which compromises a few simple tasks to lead you onboard.
