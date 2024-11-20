@@ -77,6 +77,7 @@ On the login node, execute the following:
 ```
 qsub -I -l select=1:ngpus=1 -l walltime=1:00:00 -P personal-<user-name> -q normal
 ```
+You can check the user-name by typing `myproject`
 After entering the node, check `nvidia-smi`, you should see the following:
 ![image](https://github.com/user-attachments/assets/cab5283e-36d7-4639-8016-33197aae9f88)
 A A100-40GB GPU is already booked for you for an hour
@@ -112,5 +113,43 @@ for output in outputs:
 and executes it, see if the output is correct.
 
 ## Training tasks
-TBD
+Following are some take-home exercises you need to finish, from now on, there will be no step-by-step guidance.
+1. Download LLMLoadgen
+
+LLMLoadgen is the load generator we designed for LLM inference, it will send Http requests to API server with multiple formats that you can specify.
+
+Download URL: https://github.com/vhive-serverless/LLMLoadgen/releases
+
+It currently is still a private repo, so if you have no access, ask for permission to it.
+
+After downloading the tarball, untar it, the binary is in `release/LLMLoadgen`
+
+2. Starts an open-ai compatible server with vllm
+
+In the previous steps, we have already run an one-time offline inference, which means, after one time of inference, the program exits. In real-life, inference is provided as a long-running service. 
+Before starting the service, first use `ifconfig` to find out the current GPU node's ipaddress
+In latest vllm version, it can be directly invoked from CLI, however, in our fork of vllm, you need to manually start it using:
+```
+python vllm/entrypoints/openai/api_server.py
+```
+You should see the API server is started and port is set to `8000`
+
+3. Start LLMLoadgen
+In the Login node:
+```
+cd LLMLoadgen/release
+pip install -r requirements.txt
+```
+Then, start sending requests to API server using:
+```
+./LLMLoadgen -pattern azure-conv-100-10 -sim_dir ./plots -dataset azure -dst openai -ip <host_ip> -port 8000 -limit 100 -max_drift 100 -api_token token-abc123
+```
+This sends the first 100 requests in the trace to the API server
+
+Based on the above guidance, finish the following task:
+- Task A: Modify `vllm/entrypoints/openai/api_server.py` to collect the end-to-end latency of each request
+- Task B: Use python note book(.ipynb) to plot the CDF plot for these 100 requests' e2e latency, mark the P99 Latency on the plot.
+- Task C: Create a new branch named `handson_<yourname>` in `vllm`, push all modified contents to it, raise a PR in `vhive-serverless/vllm` repo and ask Ruiqi(github id: lrq619) for review.
+- Bounus Points: Despite end-to-end latency, also collect each request's Time-to-first-token(TTFT) and Time-between-token(TBT), and also plot their CDF plots. 
+
 
